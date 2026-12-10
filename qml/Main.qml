@@ -215,16 +215,27 @@ ApplicationWindow {
             }
         }
 
-        // signature — bottom right on the leather
-        Text {
+        // signature — bottom right, wide-tracked caps like the Hasselblad wordmark
+        Column {
             anchors.right: parent.right
-            anchors.rightMargin: 14
+            anchors.rightMargin: 22
             anchors.verticalCenter: parent.verticalCenter
-            text: "Michael Lindner"
-            color: "#dcdde0"
-            font.pixelSize: 22
-            font.italic: true
-            font.family: "Segoe Script"
+            spacing: 3
+            Text {
+                anchors.right: parent.right
+                text: "MICHAEL LINDNER"
+                color: "#dcdde0"
+                font.pixelSize: 16
+                font.letterSpacing: 6
+                font.weight: Font.DemiBold
+            }
+            Text {
+                anchors.right: parent.right
+                text: "MIKES.AU"
+                color: "#8f9094"
+                font.pixelSize: 11
+                font.letterSpacing: 5
+            }
         }
     }
 
