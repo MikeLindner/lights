@@ -1,0 +1,78 @@
+#!/usr/bin/python
+# Studio Lights — Mountain Lion app wrapper.
+# Starts serve.py (the console shim) next to this .app, then shows the console
+# in a WebKit window via the system PyObjC. Falls back to the default browser
+# if the WebKit path isn't available.
+
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+APP = os.path.normpath(os.path.join(HERE, "..", ".."))
+IMAC = os.path.dirname(APP)
+URL = "http://localhost:8090"
+
+
+def start_shim():
+    serve = os.path.join(IMAC, "serve.py")
+    if not os.path.exists(serve):
+        return
+    subprocess.Popen(["/usr/bin/python", serve],
+                     cwd=IMAC,
+                     stdout=open("/tmp/studiolights-serve.log", "ab"),
+                     stderr=subprocess.STDOUT)
+
+
+def wait_for_console(tries=40):
+    import urllib2
+    for _ in range(tries):
+        try:
+            urllib2.urlopen(URL, timeout=1).read()
+            return True
+        except Exception:
+            time.sleep(0.25)
+    return False
+
+
+def run_webview():
+    import objc
+    from Foundation import NSURL, NSURLRequest, NSMakeRect
+    from AppKit import (NSApplication, NSWindow, NSTitledWindowMask,
+                        NSClosableWindowMask, NSResizableWindowMask,
+                        NSMiniaturizableWindowMask,
+                        NSApp, NSBackingStoreBuffered)
+    objc.loadBundle("WebKit", globals(),
+                    bundle_path="/System/Library/Frameworks/WebKit.framework")
+    WebView = objc.lookUpClass("WebView")
+
+    app = NSApplication.sharedApplication()
+    rect = NSMakeRect(100, 100, 1280, 800)
+    mask = (NSTitledWindowMask | NSClosableWindowMask |
+            NSResizableWindowMask | NSMiniaturizableWindowMask)
+    win = NSWindow.alloc().initWithContentRect_styleMask_backing_defer_(
+        rect, mask, NSBackingStoreBuffered, False)
+    win.setTitle_("Studio Lights")
+    web = WebView.alloc().initWithFrame_frameName_groupName_(
+        ((0, 0), rect.size), None, None)
+    win.setContentView_(web)
+    web.mainFrame().loadRequest_(
+        NSURLRequest.requestWithURL_(NSURL.URLWithString_(URL)))
+    win.makeKeyAndOrderFront_(None)
+    NSApp.activateIgnoringOtherApps_(True)
+    app.run()
+
+
+def main():
+    start_shim()
+    wait_for_console()
+    try:
+        run_webview()
+    except Exception:
+        # no WebKit bindings — just open it in the default browser
+        subprocess.call(["open", URL])
+
+
+if __name__ == "__main__":
+    main()

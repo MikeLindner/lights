@@ -1,6 +1,8 @@
 # Studio Lights
 
-A Hasselblad V-series themed lighting console — Qt6/QML on Windows (MSVC 2022).
+A Hasselblad V-series themed lighting console — Qt6/QML on Windows (MSVC 2022),
+plus a self-contained **web console** (`web/`) that brings the same UI to the
+studio iMac (Mountain Lion, via Arctic Fox) — see "iMac / web console" below.
 Controls IKEA KAJPLATS (and other) Zigbee bulbs through Zigbee2MQTT via a
 Sonoff ZBDongle-E. Leather + satin-chrome UI, per-fixture DIM / TEMP / COLOR /
 SAT faders, scenes, and bridge lifecycle management.
@@ -22,6 +24,27 @@ QML UI (qml/) ──► FixtureModel ──► MqttController (hand-rolled MQTT,
 - `src/donglemonitor.*` — WM_DEVICECHANGE watch for the dongle on COM9
 - `src/fixturemodel.*` — fixture list built from `zigbee2mqtt/bridge/devices`; per-name `label` override via QSettings
 - `src/scenestore.*` — named scenes (QSettings), lockable
+
+## iMac / web console
+
+The 2011 studio iMac is frozen on Mountain Lion for Leaf Capture, so the
+console was ported to a static web page that any old browser can run:
+
+- `web/mqttws.js` — the same hand-rolled MQTT 3.1.1 client, over WebSocket
+- `web/app.js` — fixture model, faders, scenes (localStorage), all ES5
+- `imac/serve.py` — zero-dep shim: serves `web/` on :8090 and proxies
+  `ws://…:9001` → `tcp://<broker>:1883`. Runs on stock Python 2.7 (10.8)
+  or any Python 3.
+- `imac/Studio Lights.command` — double-click launcher
+- `imac/Studio Lights.app` — optional PyObjC WebKit wrapper
+- `imac/broker.txt` — `host:port` of the machine running mosquitto
+
+Because Node.js can't run on 10.8, zigbee2mqtt + mosquitto run in a headless
+Debian VM on the iMac (VirtualBox 5.0.40 — the last build for 10.8 hosts),
+with the dongle passed through on USB. Full setup: `docs/imac-vm.md`.
+
+Test rigs: `tests/fakebridge.py` (fake z2m/mosquitto), `tests/wstest.py`
+(end-to-end WS→MQTT wire test), `tests/jstest.js` (JXA codec test).
 
 ## Z2M bridge configuration
 

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Lights</title>
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+
+<!-- ================= DECK — header / strips / footer ================= -->
+<div id="deck">
+
+    <!-- ================= HEADER ================= -->
+    <div id="headerBar">
+        <div id="lampCluster">
+            <div class="lamp" id="lamp-link">
+                <div class="lamp-bezel"><div class="lamp-glass"><div class="lamp-halo"></div></div></div>
+                <div class="lamp-caption">LINK</div>
+            </div>
+            <div class="lamp" id="lamp-bridge">
+                <div class="lamp-bezel"><div class="lamp-glass"><div class="lamp-halo"></div></div></div>
+                <div class="lamp-caption">BRIDGE</div>
+            </div>
+            <div class="lamp" id="lamp-bulbs">
+                <div class="lamp-bezel"><div class="lamp-glass"><div class="lamp-halo"></div></div></div>
+                <div class="lamp-caption">BULBS</div>
+            </div>
+            <div id="linkBtn" class="chrome round">
+                <div class="chrome-face"></div>
+                <div class="chrome-led"></div>
+                <div class="chrome-dot" id="linkDot"></div>
+            </div>
+            <div id="linkLabel">LINK</div>
+        </div>
+    </div>
+
+    <!-- ================= CHANNEL STRIPS ================= -->
+    <div id="stripBox">
+        <div id="tileFrameA"></div>
+        <div id="tileFrameB"></div>
+        <div id="tileFrameC"></div>
+        <div id="tileRow"></div>
+        <div id="emptyState">
+            <div id="emptyText">Waiting for devices…</div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <div id="footerBar">
+        <div id="sceneRow">
+            <span class="scene-caption">SCENES</span>
+            <span id="sceneButtons"></span>
+            <div id="saveBtn" class="chrome amp">SAVE +</div>
+        </div>
+        <div id="signature">
+            <div class="sig-name">MICHAEL LINDNER</div>
+            <div class="sig-domain">MIKES.AU</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- inset chrome frame — double edge just inside the window -->
+<div id="frameOuter"></div>
+<div id="frameInner"></div>
+
+<!-- ================= LOG pull-tab + drawer ================= -->
+<div id="logTab"><span>LOG</span></div>
+<div id="logDrawer">
+    <div class="log-title">CONSOLE LOG</div>
+    <div id="logList"></div>
+</div>
+
+<!-- ================= SAVE SCENE DIALOG ================= -->
+<div id="modalShade"></div>
+<div id="saveDialog" class="dialog">
+    <div class="dialog-title">SAVE SCENE</div>
+    <input id="sceneName" type="text" placeholder="Scene name — e.g. KEY LIGHT">
+    <div class="dialog-btns">
+        <div id="saveOk" class="chrome amp btn120">SAVE</div>
+        <div id="saveCancel" class="chrome amp btn120">CANCEL</div>
+    </div>
+</div>
+
+<!-- ================= ARE YOU SURE (locked scene delete) ================= -->
+<div id="confirmDialog" class="dialog danger">
+    <div class="dialog-sure">ARE YOU SURE?</div>
+    <div class="dialog-msg" id="confirmMsg"></div>
+    <div class="dialog-btns">
+        <div id="confirmDelete" class="chrome amp btn130">DELETE</div>
+        <div id="confirmKeep" class="chrome amp btn130">KEEP</div>
+    </div>
+</div>
+
+<!-- ================= SCENE CONTEXT MENU ================= -->
+<div id="sceneMenu">
+    <div class="menu-item" id="menuLock">LOCK</div>
+    <div class="menu-item" id="menuDelete">DELETE</div>
+</div>
+
+<script src="mqttws.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

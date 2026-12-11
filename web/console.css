@@ -1,0 +1,398 @@
+/* Studio Lights — Hasselblad V-series console theme
+   Port of qml/*.qml to CSS. Old-browser safe (Arctic Fox / Chrome 49):
+   gradients + border-radius get -webkit-/-moz- prefixes. */
+
+* { margin: 0; padding: 0; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
+
+html, body { width: 100%; height: 100%; overflow: hidden; background: #101010; }
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; -moz-user-select: none; user-select: none;
+    cursor: default;
+}
+
+.engrave { text-shadow: 0 -1px 1px #000, 0 1px 0 rgba(255,255,255,0.07); }
+
+/* ================= DECK ================= */
+#deck {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: #101010 url(assets/leather.jpg) repeat;
+}
+#deck:before {  /* dimming veil over the tolex */
+    content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.35); pointer-events: none;
+}
+
+/* ================= HEADER ================= */
+#headerBar {
+    position: absolute; top: 0; left: 0; width: 100%; height: 96px;
+    background: #161616 url(assets/leather.jpg) repeat;
+    z-index: 10;
+}
+#headerBar:before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+#lampCluster { position: absolute; right: 92px; top: 28px; height: 40px; }
+.lamp { position: absolute; top: 0; width: 64px; text-align: center; }
+#lamp-link   { right: 256px; }
+#lamp-bridge { right: 168px; }
+#lamp-bulbs  { right: 80px; }
+
+.lamp-bezel {
+    width: 22px; height: 22px; margin: 0 auto; border-radius: 11px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#e9e9e9), to(#777));
+    background: -moz-linear-gradient(top, #e9e9e9, #777);
+    background: linear-gradient(#e9e9e9, #777);
+    position: relative;
+}
+.lamp-glass {
+    position: absolute; top: 4px; left: 4px; width: 14px; height: 14px;
+    border-radius: 7px; background: #2a2a2a; border: 1px solid #111;
+}
+.lamp-halo {
+    position: absolute; top: -7px; left: -7px; width: 26px; height: 26px;
+    border-radius: 13px; opacity: 0; -webkit-transition: opacity .3s;
+    -moz-transition: opacity .3s; transition: opacity .3s;
+}
+.lamp.on .lamp-halo { opacity: 1; }
+.lamp-caption {
+    margin-top: 4px; color: #9a9a9a; font-size: 10px; letter-spacing: 1.5px;
+    text-shadow: 0 -1px 1px #000;
+}
+#lamp-link.lit .lamp-glass   { background: #3ddc78; }
+#lamp-link.lit .lamp-halo    { background: rgba(61,220,120,0.22); opacity: 1; }
+#lamp-bridge.lit .lamp-glass { background: #5fb4ff; }
+#lamp-bridge.lit .lamp-halo  { background: rgba(95,180,255,0.22); opacity: 1; }
+#lamp-bulbs.lit .lamp-glass  { background: #e8a33d; }
+#lamp-bulbs.lit .lamp-halo   { background: rgba(232,163,61,0.22); opacity: 1; }
+
+/* ================= CHROME BUTTONS ================= */
+.chrome {
+    position: relative;
+    border-radius: 8px;
+    background: -webkit-gradient(linear, left top, left bottom,
+        color-stop(0, #e9e9e9), color-stop(0.45, #b9b9b9),
+        color-stop(0.55, #8f8f8f), color-stop(1, #6d6d6d));
+    background: -moz-linear-gradient(top, #e9e9e9 0%, #b9b9b9 45%, #8f8f8f 55%, #6d6d6d 100%);
+    background: linear-gradient(#e9e9e9 0%, #b9b9b9 45%, #8f8f8f 55%, #6d6d6d 100%);
+    border: 1px solid #1c1c1c;
+    text-align: center;
+    color: #3b3b3b;
+    font-size: 15px; letter-spacing: 2px;
+    text-shadow: 0 1px 0 #fff;
+    cursor: pointer;
+}
+.chrome:active {
+    background: -webkit-gradient(linear, left top, left bottom,
+        color-stop(0, #7a7a7a), color-stop(0.45, #6a6a6a),
+        color-stop(0.55, #585858), color-stop(1, #4e4e4e));
+    background: -moz-linear-gradient(top, #7a7a7a 0%, #6a6a6a 45%, #585858 55%, #4e4e4e 100%);
+    background: linear-gradient(#7a7a7a 0%, #6a6a6a 45%, #585858 55%, #4e4e4e 100%);
+}
+.chrome .chrome-face {
+    position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px;
+    border-radius: 6px; border: 1px solid #f2f2f2; opacity: 0.6;
+}
+
+/* amp skin — gold-framed black Marshall face */
+.chrome.amp {
+    color: #dcdde0;
+    text-shadow: 0 -1px 1px #000;
+    background: -webkit-gradient(linear, left top, left bottom,
+        color-stop(0, #e2e3e6), color-stop(0.45, #b4b6ba),
+        color-stop(0.55, #8f9196), color-stop(1, #5c5e63));
+    background: -moz-linear-gradient(top, #e2e3e6 0%, #b4b6ba 45%, #8f9196 55%, #5c5e63 100%);
+    background: linear-gradient(#e2e3e6 0%, #b4b6ba 45%, #8f9196 55%, #5c5e63 100%);
+}
+.chrome.amp:before {
+    content: ""; position: absolute; top: 3px; left: 3px; right: 3px; bottom: 3px;
+    border-radius: 6px; background: #111; border: 1px solid #2e3033;
+}
+.chrome.amp:active:before { background: #050505; }
+.chrome.amp { line-height: 46px; }
+.chrome.amp > * { position: relative; }
+.chrome.amp.lit { color: #ffd98f; font-weight: bold; }
+
+/* round skin — shutter-release */
+.chrome.round {
+    width: 72px; height: 72px; border-radius: 36px;
+}
+.chrome.round .chrome-face {
+    top: 7px; left: 7px; right: 7px; bottom: 7px;
+    border-radius: 29px; background: #111; border-color: #3a3a3a; opacity: 1;
+}
+.chrome.round:active .chrome-face { background: #050505; }
+.chrome-led {
+    position: absolute; top: 14px; left: 32px;
+    width: 8px; height: 8px; border-radius: 4px;
+    background: #c03a2a;
+}
+.chrome.round.allok .chrome-led { background: #3ddc78; }
+.chrome-dot {
+    position: absolute; top: 22px; left: 22px;
+    width: 28px; height: 28px; border-radius: 14px;
+    background: #8a2820; border: 2px solid #000;
+}
+.chrome.round.allok .chrome-dot { background: #3ddc78; }
+
+#linkBtn { position: absolute; right: 8px; top: -22px; }
+#linkLabel {
+    position: absolute; right: 8px; top: 52px; width: 72px;
+    text-align: center; color: #b9bbc0; font-size: 10px;
+    letter-spacing: 3px; font-weight: bold;
+    text-shadow: 0 -1px 1px #000;
+}
+
+/* ================= CHANNEL STRIPS ================= */
+#stripBox {
+    position: absolute; top: 104px; left: 12px; right: 12px; bottom: 124px;
+    border-radius: 8px; background: #131313;
+    border: 1px solid #a8abb0; overflow: hidden;
+    z-index: 5;
+}
+#tileRow { position: absolute; top: 20px; left: 20px; right: 20px; bottom: 20px; white-space: nowrap; }
+
+/* pinline frames hugging the tile cluster — sized in JS */
+#tileFrameA, #tileFrameB, #tileFrameC {
+    position: absolute; display: none; pointer-events: none;
+}
+#tileFrameA { background: #a8abb0; border-radius: 5px; }
+#tileFrameB { background: #0a0a0a; border-radius: 4px; }
+#tileFrameC { border: 1px solid #5c5e63; border-radius: 3px; }
+
+#emptyState {
+    position: absolute; top: 50%; left: 0; width: 100%;
+    -webkit-transform: translateY(-50%); -moz-transform: translateY(-50%); transform: translateY(-50%);
+    text-align: center; display: none;
+}
+#emptyText {
+    color: #b9bbc0; font-size: 18px; letter-spacing: 3px;
+    text-shadow: 0 -1px 1px #000;
+}
+#emptySub {
+    margin-top: 14px; color: #e8a33d; font-size: 14px; letter-spacing: 2px;
+}
+
+/* ================= FIXTURE TILE ================= */
+.tile {
+    display: inline-block; vertical-align: top;
+    width: 300px; height: 100%;
+    margin-right: 18px;
+    position: relative;
+    border-radius: 5px;
+    background: #a8abb0;
+}
+.tile:before { content: ""; position: absolute; top: 2px; left: 2px; right: 2px; bottom: 2px;
+    border-radius: 4px; background: #0a0a0a; }
+.tile .tile-hairline { position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px;
+    border-radius: 3px; border: 1px solid #5c5e63; }
+.tile .tile-face { position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border-radius: 2px; background: #161616 url(assets/leather.jpg) repeat; }
+.tile .tile-veil { position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border-radius: 2px; background: rgba(0,0,0,0.45); }
+.tile .tile-inner { position: absolute; top: 14px; left: 14px; right: 14px; bottom: 14px; }
+
+.nameplate { position: relative; height: 34px; text-align: center; }
+.nameplate .np-text {
+    display: inline-block; max-width: 230px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #dcdde0; font-size: 15px; letter-spacing: 3px; font-weight: 600;
+    line-height: 34px;
+    text-shadow: 0 -1px 1px #000;
+}
+.np-dot {
+    position: absolute; right: 0; top: 13px;
+    width: 8px; height: 8px; border-radius: 4px;
+    background: #555; border: 1px solid #222;
+}
+.np-dot.dead { background: #c03a2a; }
+.np-dot.good { background: #3ddc78; }
+.np-dot.mid  { background: #e8a33d; }
+
+.power-btn { width: 100%; height: 42px; line-height: 42px; margin-bottom: 10px; }
+
+.fader-bank { position: absolute; top: 96px; left: 0; right: 0; bottom: 0; }
+.fader-col {
+    display: inline-block; vertical-align: top;
+    width: 24%; height: 100%;
+    text-align: center; position: relative;
+}
+.fader-val {
+    color: #e8e9eb; font-size: 13px;
+    font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    height: 18px;
+}
+.fader { position: absolute; top: 22px; bottom: 22px; left: 0; right: 0; }
+.fader-tag {
+    position: absolute; bottom: 0; left: 0; width: 100%;
+    color: #9a9ca2; font-size: 11px; letter-spacing: 3px;
+    text-shadow: 0 -1px 1px #000;
+}
+
+/* fader internals — port of KelvinSlider.qml */
+.fader .tick {
+    position: absolute; left: 4px; height: 1px; background: #43454a;
+}
+.fader .refdot {
+    position: absolute; width: 8px; height: 8px; border-radius: 4px;
+    border: 1px solid #1c1c1c;
+}
+.fader .groove {
+    position: absolute; left: 50%; margin-left: -6px;
+    top: 11px; bottom: 11px;
+    width: 12px; border-radius: 6px;
+    background: #0a0a0a; border: 1px solid #26282c;
+}
+.fader .groove:before {
+    content: ""; position: absolute; top: 1px; left: 1px; right: 1px; bottom: 1px;
+    border-radius: 5px; border: 1px solid #1c1d20;
+}
+.fader .cap {
+    position: absolute; left: 50%; margin-left: -23px;
+    width: 46px; height: 22px; border-radius: 4px;
+    background: -webkit-gradient(linear, left top, left bottom,
+        from(#e6e7ea), color-stop(0.5, #b9bbc0), to(#6e7076));
+    background: -moz-linear-gradient(top, #e6e7ea 0%, #b9bbc0 50%, #6e7076 100%);
+    background: linear-gradient(#e6e7ea 0%, #b9bbc0 50%, #6e7076 100%);
+    border: 1px solid #181818;
+}
+.fader .cap:before {
+    content: ""; position: absolute; top: 10px; left: 3px; right: 3px;
+    height: 2px; background: #1c1c1c;
+}
+
+/* ================= FOOTER ================= */
+#footerBar {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 108px;
+    background: #141414 url(assets/leather.jpg) repeat;
+    z-index: 10;
+}
+#footerBar:before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+}
+#sceneRow {
+    position: absolute; left: 20px; top: 31px; height: 46px; z-index: 2;
+    white-space: nowrap;
+}
+.scene-caption {
+    color: #9a9ca2; font-size: 12px; letter-spacing: 2px;
+    text-shadow: 0 -1px 1px #000;
+    display: inline-block; vertical-align: middle;
+}
+#sceneButtons { display: inline-block; vertical-align: middle; }
+.scene-btn {
+    display: inline-block; position: relative;
+    width: 118px; height: 46px; line-height: 46px;
+    margin-left: 12px;
+    vertical-align: middle;
+}
+.scene-btn .lock-badge {
+    position: absolute; top: 4px; right: 6px; width: 10px; height: 12px;
+    display: none;
+}
+.scene-btn .lock-badge .shackle {
+    width: 8px; height: 6px; margin: 0 auto; border-radius: 4px;
+    border: 1.5px solid #e8a33d;
+}
+.scene-btn .lock-badge .body {
+    width: 10px; height: 7px; border-radius: 1px;
+    background: #e8a33d;
+}
+.scene-btn.locked .lock-badge { display: block; }
+#saveBtn {
+    display: inline-block; width: 92px; height: 46px; line-height: 46px;
+    margin-left: 12px; vertical-align: middle;
+}
+#signature { position: absolute; right: 22px; top: 36px; text-align: right; z-index: 2; }
+.sig-name  { color: #dcdde0; font-size: 16px; letter-spacing: 6px; font-weight: 600; }
+.sig-domain{ color: #8f9094; font-size: 11px; letter-spacing: 5px; margin-top: 3px; }
+
+/* ================= WINDOW FRAME ================= */
+#frameOuter {
+    position: fixed; top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border-radius: 8px; border: 1.5px solid #a8abb0;
+    pointer-events: none; z-index: 60;
+}
+#frameInner {
+    position: fixed; top: 11px; left: 11px; right: 11px; bottom: 11px;
+    border-radius: 6px; border: 1px solid #5c5e63;
+    pointer-events: none; z-index: 60;
+}
+
+/* ================= LOG TAB + DRAWER ================= */
+#logTab {
+    position: fixed; right: 18px; bottom: 140px;
+    width: 22px; height: 96px; border-radius: 4px;
+    background: #1e1e1e; border: 1px solid #5c5e63;
+    z-index: 70; cursor: pointer;
+}
+#logTab:hover { background: #2e2e2e; }
+#logTab span {
+    display: block; margin-top: 38px;
+    -webkit-transform: rotate(90deg); -moz-transform: rotate(90deg); transform: rotate(90deg);
+    color: #9a9ca2; font-size: 11px; letter-spacing: 3px; text-align: center;
+}
+#logDrawer {
+    position: fixed; top: 0; right: -460px; width: 460px; height: 100%;
+    background: #141414; z-index: 80;
+    -webkit-transition: right .25s; -moz-transition: right .25s; transition: right .25s;
+    padding: 12px;
+}
+#logDrawer.open { right: 0; }
+.log-title { color: #9a9ca2; font-size: 12px; letter-spacing: 3px; margin-bottom: 8px; }
+#logList {
+    position: absolute; top: 30px; left: 12px; right: 12px; bottom: 12px;
+    overflow-y: auto;
+}
+#logList div {
+    color: #8fe08f; font-family: Menlo, Consolas, monospace; font-size: 11px;
+    word-wrap: break-word;
+}
+
+/* ================= DIALOGS / MENU ================= */
+#modalShade {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55); z-index: 90; display: none;
+}
+.dialog {
+    position: fixed; top: 50%; left: 50%; width: 380px;
+    -webkit-transform: translate(-50%,-50%); -moz-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    border-radius: 8px; background: #141414; border: 2px solid #a8abb0;
+    padding: 20px; z-index: 95; display: none;
+}
+.dialog.danger { width: 400px; border-color: #c03a2a; }
+.dialog-title { color: #dcdde0; font-size: 14px; letter-spacing: 3px; margin-bottom: 14px; }
+.dialog-sure {
+    color: #e8a33d; font-size: 16px; letter-spacing: 4px; font-weight: bold;
+    text-align: center; margin-bottom: 16px;
+}
+.dialog-msg { color: #dcdde0; font-size: 13px; text-align: center; margin-bottom: 16px; }
+.dialog-btns { text-align: center; margin-top: 6px; }
+.dialog-btns .chrome { display: inline-block; height: 46px; line-height: 46px; margin: 0 5px; }
+.btn120 { width: 120px; }
+.btn130 { width: 130px; }
+#sceneName {
+    width: 100%; border-radius: 6px; background: #0c0c0c;
+    border: 1px solid #5c5e63; color: #eee; font-size: 15px;
+    padding: 8px; margin-bottom: 8px;
+    -webkit-user-select: text; -moz-user-select: text; user-select: text;
+}
+
+#sceneMenu {
+    position: fixed; min-width: 160px; z-index: 100; display: none;
+    background: #1c1c1c; border: 1px solid #5c5e63; border-radius: 6px;
+    padding: 4px 0;
+}
+.menu-item {
+    color: #dcdde0; font-size: 13px; letter-spacing: 1.5px;
+    padding: 8px 14px; cursor: pointer; border-radius: 4px;
+}
+.menu-item:hover { background: #333436; }
+
+/* scrollbars for the log */
+#logList::-webkit-scrollbar { width: 8px; }
+#logList::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 4px; }
